@@ -12,7 +12,7 @@ concurrency:
 jobs:
   python-test:
     name: python (py${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-latest-x64-2x
     defaults:
       run:
         working-directory: python
@@ -38,14 +38,14 @@ jobs:
 
   versions:
     name: versions agree
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-latest-x64-2x
     steps:
       - uses: actions/checkout@v5
       - run: node scripts/check-versions.mjs
 
   secret-scan:
     name: secret scan (gitleaks)
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-latest-x64-2x
     steps:
       - uses: actions/checkout@v5
       - name: Scan working tree for leaked tokens/secrets
@@ -55,7 +55,7 @@ jobs:
 
   js-static:
     name: js static (format · types · build · package)
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-latest-x64-2x
     defaults:
       run:
         working-directory: js
@@ -74,7 +74,7 @@ jobs:
 
   js-test:
     name: js test (node ${{ matrix.node }})
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-latest-x64-2x
     defaults:
       run:
         working-directory: js
